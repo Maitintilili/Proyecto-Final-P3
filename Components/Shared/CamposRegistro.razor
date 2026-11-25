@@ -1,0 +1,288 @@
+@using RegistroPersonas.Modelos
+
+<h2>Datos personales</h2>
+<div class="fields">
+<div class="field">
+    <label for="campo-Nombre" class="form-label">Nombre<span class="required" aria-hidden="true"> *</span></label>
+    <InputText id="campo-Nombre" class="form-control" @bind-Value="Registro.Nombre" maxlength="40" />
+    <ValidationMessage For="() => Registro.Nombre" />
+</div>
+<div class="field">
+    <label for="campo-Apellido" class="form-label">Apellido
+        @if (Registro is Estudiante)
+        {
+            <span class="required" aria-hidden="true"> *</span>
+        }
+    </label>
+    <InputText id="campo-Apellido" class="form-control" @bind-Value="Registro.Apellido" maxlength="40" />
+    <ValidationMessage For="() => Registro.Apellido" />
+</div>
+<div class="field">
+    <label for="campo-Cedula" class="form-label">Cédula</label>
+    <InputText id="campo-Cedula" class="form-control" @bind-Value="Registro.Cedula" maxlength="13" />
+    <ValidationMessage For="() => Registro.Cedula" />
+</div>
+<div class="field">
+    <label for="campo-FechaNacimiento" class="form-label">Fecha de nacimiento<span class="required" aria-hidden="true"> *</span></label>
+    <InputDate id="campo-FechaNacimiento" class="form-control" @bind-Value="Registro.FechaNacimiento" />
+    <ValidationMessage For="() => Registro.FechaNacimiento" />
+</div>
+<div class="field">
+    <label for="campo-FechaIngreso" class="form-label">Fecha de ingreso</label>
+    <InputDate id="campo-FechaIngreso" class="form-control" @bind-Value="Registro.FechaIngreso" />
+    <ValidationMessage For="() => Registro.FechaIngreso" />
+</div>
+<div class="field">
+    <label for="campo-Sexo" class="form-label">Sexo</label>
+    <InputSelect id="campo-Sexo" class="form-select" @bind-Value="Registro.Sexo">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Constantes.Sexo)
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Registro.Sexo" />
+</div>
+<div class="field">
+    <label for="campo-EstadoCivil" class="form-label">Estado civil</label>
+    <InputSelect id="campo-EstadoCivil" class="form-select" @bind-Value="Registro.EstadoCivil">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Constantes.EstadoCivil)
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Registro.EstadoCivil" />
+</div>
+<div class="field">
+    <label for="campo-TipoSangre" class="form-label">Tipo de sangre</label>
+    <InputSelect id="campo-TipoSangre" class="form-select" @bind-Value="Registro.TipoSangre">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Constantes.TipoSangre)
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Registro.TipoSangre" />
+</div>
+<div class="field">
+    <label for="campo-Nacionalidad" class="form-label">Nacionalidad</label>
+    <InputSelect id="campo-Nacionalidad" class="form-select" @bind-Value="Registro.Nacionalidad">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Nacionalidad"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Registro.Nacionalidad" />
+</div>
+<div class="field">
+    <label for="campo-Religion" class="form-label">Religión</label>
+    <InputSelect id="campo-Religion" class="form-select" @bind-Value="Registro.Religion">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Religion"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => Registro.Religion" />
+</div>
+</div>
+
+<h2>Datos de contacto</h2>
+<div class="fields">
+<div class="field">
+    <label for="campo-Telefono" class="form-label">Teléfono</label>
+    <InputText id="campo-Telefono" class="form-control" @bind-Value="Registro.Telefono" maxlength="25" type="tel" />
+    <ValidationMessage For="() => Registro.Telefono" />
+</div>
+<div class="field">
+    <label for="campo-Email" class="form-label">Correo electrónico</label>
+    <InputText id="campo-Email" class="form-control" @bind-Value="Registro.Email" maxlength="120" type="email" />
+    <ValidationMessage For="() => Registro.Email" />
+</div>
+<div class="field">
+    <label for="campo-Direccion" class="form-label">Dirección</label>
+    <InputText id="campo-Direccion" class="form-control" @bind-Value="Registro.Direccion" maxlength="100" />
+    <ValidationMessage For="() => Registro.Direccion" />
+</div>
+</div>
+
+<h2>Datos del expediente</h2>
+<div class="fields">
+@if (Registro is Estudiante estudiante)
+{
+<div class="field">
+    <label for="campo-Matricula" class="form-label">Matrícula</label>
+    <InputText id="campo-Matricula" class="form-control" @bind-Value="estudiante.Matricula" maxlength="20" />
+    <ValidationMessage For="() => estudiante.Matricula" />
+</div>
+<div class="field">
+    <label for="campo-Ocupacion" class="form-label">Ocupación</label>
+    <InputSelect id="campo-Ocupacion" class="form-select" @bind-Value="estudiante.Ocupacion">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Ocupacion"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => estudiante.Ocupacion" />
+</div>
+<div class="field">
+    <label for="campo-NombrePadre" class="form-label">Nombre del padre</label>
+    <InputText id="campo-NombrePadre" class="form-control" @bind-Value="estudiante.NombrePadre" maxlength="60" />
+    <ValidationMessage For="() => estudiante.NombrePadre" />
+</div>
+<div class="field">
+    <label for="campo-NombreMadre" class="form-label">Nombre de la madre</label>
+    <InputText id="campo-NombreMadre" class="form-control" @bind-Value="estudiante.NombreMadre" maxlength="60" />
+    <ValidationMessage For="() => estudiante.NombreMadre" />
+</div>
+<div class="field">
+    <label for="campo-TipoColegio" class="form-label">Tipo de colegio</label>
+    <InputSelect id="campo-TipoColegio" class="form-select" @bind-Value="estudiante.TipoColegio">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Constantes.TipoColegio)
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => estudiante.TipoColegio" />
+</div>
+<div class="field">
+    <label for="campo-Carrera" class="form-label">Carrera</label>
+    <InputSelect id="campo-Carrera" class="form-select" @bind-Value="estudiante.Carrera">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Carrera"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => estudiante.Carrera" />
+</div>
+}
+else if (Registro is Profesor profesor)
+{
+<div class="field">
+    <label for="campo-Codigo" class="form-label">Código</label>
+    <InputText id="campo-Codigo" class="form-control" @bind-Value="profesor.Codigo" maxlength="20" />
+    <ValidationMessage For="() => profesor.Codigo" />
+</div>
+<div class="field">
+    <label for="campo-Ocupacion" class="form-label">Ocupación</label>
+    <InputSelect id="campo-Ocupacion" class="form-select" @bind-Value="profesor.Ocupacion">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Ocupacion"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => profesor.Ocupacion" />
+</div>
+<div class="field">
+    <label for="campo-TituloGrado" class="form-label">Título de la carrera de grado</label>
+    <InputText id="campo-TituloGrado" class="form-control" @bind-Value="profesor.TituloGrado" maxlength="100" />
+    <ValidationMessage For="() => profesor.TituloGrado" />
+</div>
+<div class="field">
+    <label for="campo-GradoAcademico" class="form-label">Mayor grado académico alcanzado</label>
+    <InputSelect id="campo-GradoAcademico" class="form-select" @bind-Value="profesor.GradoAcademico">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["GradoAcademico"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => profesor.GradoAcademico" />
+</div>
+<div class="field">
+    <label for="campo-CategoriaProfesoral" class="form-label">Categoría profesoral</label>
+    <InputSelect id="campo-CategoriaProfesoral" class="form-select" @bind-Value="profesor.CategoriaProfesoral">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Constantes.CategoriaProfesoral)
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => profesor.CategoriaProfesoral" />
+</div>
+<div class="field">
+    <label for="campo-Facultad" class="form-label">Facultad</label>
+    <InputSelect id="campo-Facultad" class="form-select" @bind-Value="profesor.Facultad">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Facultad"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => profesor.Facultad" />
+</div>
+}
+else if (Registro is Empleado empleado)
+{
+<div class="field">
+    <label for="campo-Codigo" class="form-label">Código</label>
+    <InputText id="campo-Codigo" class="form-control" @bind-Value="empleado.Codigo" maxlength="20" />
+    <ValidationMessage For="() => empleado.Codigo" />
+</div>
+<div class="field">
+    <label for="campo-SalarioMensual" class="form-label">Salario mensual</label>
+    <InputNumber id="campo-SalarioMensual" class="form-control" @bind-Value="empleado.SalarioMensual" min="0" step="0.01" />
+    <ValidationMessage For="() => empleado.SalarioMensual" />
+</div>
+<div class="field">
+    <label for="campo-Departamento" class="form-label">Departamento</label>
+    <InputSelect id="campo-Departamento" class="form-select" @bind-Value="empleado.Departamento">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["Departamento"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => empleado.Departamento" />
+</div>
+<div class="field">
+    <label for="campo-NombreContactoEmergencia" class="form-label">Nombre del contacto de emergencia</label>
+    <InputText id="campo-NombreContactoEmergencia" class="form-control" @bind-Value="empleado.NombreContactoEmergencia" maxlength="60" />
+    <ValidationMessage For="() => empleado.NombreContactoEmergencia" />
+</div>
+<div class="field">
+    <label for="campo-TelefonoContactoEmergencia" class="form-label">Teléfono del contacto de emergencia</label>
+    <InputText id="campo-TelefonoContactoEmergencia" class="form-control" @bind-Value="empleado.TelefonoContactoEmergencia" maxlength="25" type="tel" />
+    <ValidationMessage For="() => empleado.TelefonoContactoEmergencia" />
+</div>
+<div class="field">
+    <label for="campo-AFP" class="form-label">AFP</label>
+    <InputSelect id="campo-AFP" class="form-select" @bind-Value="empleado.AFP">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["AFP"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => empleado.AFP" />
+</div>
+<div class="field">
+    <label for="campo-ARS" class="form-label">ARS</label>
+    <InputSelect id="campo-ARS" class="form-select" @bind-Value="empleado.ARS">
+        <option value="">Seleccionar</option>
+        @foreach (var opcion in Catalogos["ARS"])
+        {
+            <option value="@opcion">@opcion</option>
+        }
+    </InputSelect>
+    <ValidationMessage For="() => empleado.ARS" />
+</div>
+}
+<div class="field wide">
+    <label for="campo-Observaciones" class="form-label">Observaciones</label>
+    <InputTextArea id="campo-Observaciones" class="form-control" @bind-Value="Registro.Observaciones" maxlength="1000" rows="4" />
+    <ValidationMessage For="() => Registro.Observaciones" />
+</div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Registro Registro { get; set; } = default!;
+    [Parameter, EditorRequired] public Dictionary<string, string[]> Catalogos { get; set; } = default!;
+}
+

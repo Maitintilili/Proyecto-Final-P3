@@ -1,0 +1,29 @@
+@page "/"
+@inject IConfiguration Configuracion
+
+<PageTitle>Inicio · Registro académico</PageTitle>
+
+<header class="hero">
+    <p class="eyebrow">Universidad Autónoma de Santo Domingo</p>
+    <h1>Registro académico</h1>
+    <p>Gestiona los expedientes de estudiantes, profesores y empleados del recinto San Francisco de Macorís.</p>
+</header>
+
+<div class="module-grid">
+    <a class="module" href="estudiantes"><span aria-hidden="true">◇</span><h2>Estudiantes</h2><p>Matrículas y carreras</p></a>
+    <a class="module" href="profesores"><span aria-hidden="true">▤</span><h2>Profesores</h2><p>Facultades y categorías</p></a>
+    <a class="module" href="empleados"><span aria-hidden="true">▣</span><h2>Empleados</h2><p>Departamentos y datos laborales</p></a>
+</div>
+
+<section class="surface author">
+    <h2>Proyecto INF-516</h2>
+    <dl>
+        <div><dt>Nombre</dt><dd>@Dato("Nombre")</dd></div>
+        <div><dt>Matrícula</dt><dd>@Dato("Matricula")</dd></div>
+    </dl>
+</section>
+
+@code {
+    private string Dato(string campo) =>
+        Configuracion[$"Autor:{campo}"] is { Length: > 0 } valor ? valor : "Pendiente de configurar";
+}

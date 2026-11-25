@@ -1,0 +1,20 @@
+# Compilación y publicación de .NET
+[Bb]in/
+[Oo]bj/
+artifacts/
+[Pp]ublish/
+
+# Configuración local de Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.pubxml.user
+
+# Resultados y cobertura de pruebas
+[Tt]est[Rr]esults/
+*.trx
+coverage.cobertura.xml
+coverage.opencover.xml
