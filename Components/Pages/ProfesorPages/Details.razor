@@ -1,0 +1,86 @@
+@page "/profesores/details"
+@using Microsoft.EntityFrameworkCore
+@using RegistroPersonas.Modelos
+@inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Details</PageTitle>
+
+<h1>Details</h1>
+
+<div>
+    <h2>Profesor</h2>
+    <hr />
+    @if (profesor is null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else {
+        <dl class="row">
+            <dt class="col-sm-2">Codigo</dt>
+            <dd class="col-sm-10">@profesor.Codigo</dd>
+            <dt class="col-sm-2">Ocupacion</dt>
+            <dd class="col-sm-10">@profesor.Ocupacion</dd>
+            <dt class="col-sm-2">TituloGrado</dt>
+            <dd class="col-sm-10">@profesor.TituloGrado</dd>
+            <dt class="col-sm-2">GradoAcademico</dt>
+            <dd class="col-sm-10">@profesor.GradoAcademico</dd>
+            <dt class="col-sm-2">CategoriaProfesoral</dt>
+            <dd class="col-sm-10">@profesor.CategoriaProfesoral</dd>
+            <dt class="col-sm-2">Facultad</dt>
+            <dd class="col-sm-10">@profesor.Facultad</dd>
+            <dt class="col-sm-2">Inactivo</dt>
+            <dd class="col-sm-10">@profesor.Inactivo</dd>
+            <dt class="col-sm-2">Nombre</dt>
+            <dd class="col-sm-10">@profesor.Nombre</dd>
+            <dt class="col-sm-2">Apellido</dt>
+            <dd class="col-sm-10">@profesor.Apellido</dd>
+            <dt class="col-sm-2">Cedula</dt>
+            <dd class="col-sm-10">@profesor.Cedula</dd>
+            <dt class="col-sm-2">FechaNacimiento</dt>
+            <dd class="col-sm-10">@profesor.FechaNacimiento</dd>
+            <dt class="col-sm-2">FechaIngreso</dt>
+            <dd class="col-sm-10">@profesor.FechaIngreso</dd>
+            <dt class="col-sm-2">Sexo</dt>
+            <dd class="col-sm-10">@profesor.Sexo</dd>
+            <dt class="col-sm-2">EstadoCivil</dt>
+            <dd class="col-sm-10">@profesor.EstadoCivil</dd>
+            <dt class="col-sm-2">TipoSangre</dt>
+            <dd class="col-sm-10">@profesor.TipoSangre</dd>
+            <dt class="col-sm-2">Nacionalidad</dt>
+            <dd class="col-sm-10">@profesor.Nacionalidad</dd>
+            <dt class="col-sm-2">Religion</dt>
+            <dd class="col-sm-10">@profesor.Religion</dd>
+            <dt class="col-sm-2">Telefono</dt>
+            <dd class="col-sm-10">@profesor.Telefono</dd>
+            <dt class="col-sm-2">Email</dt>
+            <dd class="col-sm-10">@profesor.Email</dd>
+            <dt class="col-sm-2">Direccion</dt>
+            <dd class="col-sm-10">@profesor.Direccion</dd>
+            <dt class="col-sm-2">Observaciones</dt>
+            <dd class="col-sm-10">@profesor.Observaciones</dd>
+        </dl>
+        <div>
+            <a href="@($"/profesors/edit?id={profesor.Id}")">Edit</a> |
+            <a href="@($"/profesors")">Back to List</a>
+        </div>
+    }
+</div>
+
+@code {
+    private Profesor? profesor;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        profesor = await context.Profesor.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (profesor is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}

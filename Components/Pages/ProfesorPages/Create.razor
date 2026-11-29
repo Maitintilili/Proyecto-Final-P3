@@ -1,0 +1,148 @@
+@page "/profesores/create"
+@using Microsoft.EntityFrameworkCore
+@using RegistroPersonas.Modelos
+@inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Profesor</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Profesor" OnValidSubmit="AddProfesor" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="codigo" class="form-label">Codigo:</label> 
+                <InputText id="codigo" @bind-Value="Profesor.Codigo" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Codigo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="ocupacion" class="form-label">Ocupacion:</label> 
+                <InputText id="ocupacion" @bind-Value="Profesor.Ocupacion" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Ocupacion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="titulogrado" class="form-label">TituloGrado:</label> 
+                <InputText id="titulogrado" @bind-Value="Profesor.TituloGrado" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.TituloGrado" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="gradoacademico" class="form-label">GradoAcademico:</label> 
+                <InputText id="gradoacademico" @bind-Value="Profesor.GradoAcademico" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.GradoAcademico" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="categoriaprofesoral" class="form-label">CategoriaProfesoral:</label> 
+                <InputText id="categoriaprofesoral" @bind-Value="Profesor.CategoriaProfesoral" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.CategoriaProfesoral" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="facultad" class="form-label">Facultad:</label> 
+                <InputText id="facultad" @bind-Value="Profesor.Facultad" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Facultad" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="inactivo" class="form-label">Inactivo:</label> 
+                <InputCheckbox id="inactivo" @bind-Value="Profesor.Inactivo" class="form-check-input" /> 
+                <ValidationMessage For="() => Profesor.Inactivo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="nombre" class="form-label">Nombre:</label> 
+                <InputText id="nombre" @bind-Value="Profesor.Nombre" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Profesor.Nombre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="apellido" class="form-label">Apellido:</label> 
+                <InputText id="apellido" @bind-Value="Profesor.Apellido" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Apellido" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="cedula" class="form-label">Cedula:</label> 
+                <InputText id="cedula" @bind-Value="Profesor.Cedula" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Cedula" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="fechanacimiento" class="form-label">FechaNacimiento:</label> 
+                <InputDate id="fechanacimiento" @bind-Value="Profesor.FechaNacimiento" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Profesor.FechaNacimiento" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="fechaingreso" class="form-label">FechaIngreso:</label> 
+                <InputDate id="fechaingreso" @bind-Value="Profesor.FechaIngreso" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.FechaIngreso" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sexo" class="form-label">Sexo:</label> 
+                <InputText id="sexo" @bind-Value="Profesor.Sexo" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Sexo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="estadocivil" class="form-label">EstadoCivil:</label> 
+                <InputText id="estadocivil" @bind-Value="Profesor.EstadoCivil" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.EstadoCivil" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="tiposangre" class="form-label">TipoSangre:</label> 
+                <InputText id="tiposangre" @bind-Value="Profesor.TipoSangre" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.TipoSangre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nacionalidad" class="form-label">Nacionalidad:</label> 
+                <InputText id="nacionalidad" @bind-Value="Profesor.Nacionalidad" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Nacionalidad" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="religion" class="form-label">Religion:</label> 
+                <InputText id="religion" @bind-Value="Profesor.Religion" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Religion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="telefono" class="form-label">Telefono:</label> 
+                <InputText id="telefono" @bind-Value="Profesor.Telefono" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Telefono" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label> 
+                <InputText id="email" @bind-Value="Profesor.Email" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Email" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="direccion" class="form-label">Direccion:</label> 
+                <InputText id="direccion" @bind-Value="Profesor.Direccion" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Direccion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="observaciones" class="form-label">Observaciones:</label> 
+                <InputText id="observaciones" @bind-Value="Profesor.Observaciones" class="form-control" /> 
+                <ValidationMessage For="() => Profesor.Observaciones" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/profesors">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Profesor Profesor { get; set; } = default!;
+
+    protected override void OnInitialized() => Profesor ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddProfesor()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Profesor.Add(Profesor);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/profesors");
+    }
+}

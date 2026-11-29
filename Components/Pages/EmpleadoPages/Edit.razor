@@ -1,0 +1,200 @@
+@page "/empleados/edit"
+@using Microsoft.EntityFrameworkCore
+@using RegistroPersonas.Modelos
+@inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Edit</PageTitle>
+
+<h1>Edit</h1>
+
+<h2>Empleado</h2>
+<hr />
+@if (Empleado is null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-4">
+            <EditForm method="post" Model="Empleado" OnValidSubmit="UpdateEmpleado" FormName="edit" Enhance>
+                <DataAnnotationsValidator />
+                <ValidationSummary role="alert"/>
+                <input type="hidden" name="Empleado.Id" value="@Empleado.Id" />
+                <div class="mb-3">
+                    <label for="codigo" class="form-label">Codigo:</label>
+                    <InputText id="codigo" @bind-Value="Empleado.Codigo" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Codigo" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="salariomensual" class="form-label">SalarioMensual:</label>
+                    <InputNumber id="salariomensual" @bind-Value="Empleado.SalarioMensual" class="form-control" />
+                    <ValidationMessage For="() => Empleado.SalarioMensual" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="departamento" class="form-label">Departamento:</label>
+                    <InputText id="departamento" @bind-Value="Empleado.Departamento" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Departamento" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="nombrecontactoemergencia" class="form-label">NombreContactoEmergencia:</label>
+                    <InputText id="nombrecontactoemergencia" @bind-Value="Empleado.NombreContactoEmergencia" class="form-control" />
+                    <ValidationMessage For="() => Empleado.NombreContactoEmergencia" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="telefonocontactoemergencia" class="form-label">TelefonoContactoEmergencia:</label>
+                    <InputText id="telefonocontactoemergencia" @bind-Value="Empleado.TelefonoContactoEmergencia" class="form-control" />
+                    <ValidationMessage For="() => Empleado.TelefonoContactoEmergencia" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="afp" class="form-label">AFP:</label>
+                    <InputText id="afp" @bind-Value="Empleado.AFP" class="form-control" />
+                    <ValidationMessage For="() => Empleado.AFP" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="ars" class="form-label">ARS:</label>
+                    <InputText id="ars" @bind-Value="Empleado.ARS" class="form-control" />
+                    <ValidationMessage For="() => Empleado.ARS" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="inactivo" class="form-label">Inactivo:</label>
+                    <InputCheckbox id="inactivo" @bind-Value="Empleado.Inactivo" class="form-check-input" />
+                    <ValidationMessage For="() => Empleado.Inactivo" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                <span class="text-danger">*</span>
+                    <label for="nombre" class="form-label">Nombre:</label>
+                    <InputText id="nombre" @bind-Value="Empleado.Nombre" class="form-control" aria-required="true"/>
+                    <ValidationMessage For="() => Empleado.Nombre" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="apellido" class="form-label">Apellido:</label>
+                    <InputText id="apellido" @bind-Value="Empleado.Apellido" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Apellido" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="cedula" class="form-label">Cedula:</label>
+                    <InputText id="cedula" @bind-Value="Empleado.Cedula" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Cedula" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                <span class="text-danger">*</span>
+                    <label for="fechanacimiento" class="form-label">FechaNacimiento:</label>
+                    <InputDate id="fechanacimiento" @bind-Value="Empleado.FechaNacimiento" class="form-control" aria-required="true"/>
+                    <ValidationMessage For="() => Empleado.FechaNacimiento" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="fechaingreso" class="form-label">FechaIngreso:</label>
+                    <InputDate id="fechaingreso" @bind-Value="Empleado.FechaIngreso" class="form-control" />
+                    <ValidationMessage For="() => Empleado.FechaIngreso" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="sexo" class="form-label">Sexo:</label>
+                    <InputText id="sexo" @bind-Value="Empleado.Sexo" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Sexo" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="estadocivil" class="form-label">EstadoCivil:</label>
+                    <InputText id="estadocivil" @bind-Value="Empleado.EstadoCivil" class="form-control" />
+                    <ValidationMessage For="() => Empleado.EstadoCivil" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="tiposangre" class="form-label">TipoSangre:</label>
+                    <InputText id="tiposangre" @bind-Value="Empleado.TipoSangre" class="form-control" />
+                    <ValidationMessage For="() => Empleado.TipoSangre" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="nacionalidad" class="form-label">Nacionalidad:</label>
+                    <InputText id="nacionalidad" @bind-Value="Empleado.Nacionalidad" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Nacionalidad" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="religion" class="form-label">Religion:</label>
+                    <InputText id="religion" @bind-Value="Empleado.Religion" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Religion" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Telefono:</label>
+                    <InputText id="telefono" @bind-Value="Empleado.Telefono" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Telefono" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email:</label>
+                    <InputText id="email" @bind-Value="Empleado.Email" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Email" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="direccion" class="form-label">Direccion:</label>
+                    <InputText id="direccion" @bind-Value="Empleado.Direccion" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Direccion" class="text-danger" />
+                </div>
+                <div class="mb-3">
+                    <label for="observaciones" class="form-label">Observaciones:</label>
+                    <InputText id="observaciones" @bind-Value="Empleado.Observaciones" class="form-control" />
+                    <ValidationMessage For="() => Empleado.Observaciones" class="text-danger" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </EditForm>
+        </div>
+    </div>
+}
+
+<div>
+    <a href="/empleados">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    [SupplyParameterFromForm]
+    private Empleado? Empleado { get; set; }
+
+    [PersistentState]
+    public Empleado? EmpleadoState { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var context = DbFactory.CreateDbContext();
+        Empleado ??= EmpleadoState ??= await context.Empleado.FirstOrDefaultAsync(m => m.Id == Id);
+
+        if (Empleado is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    // To protect from overposting attacks, enable the specific properties you want to bind to.
+    // For more information, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task UpdateEmpleado()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Attach(Empleado!).State = EntityState.Modified;
+
+        try
+        {
+            await context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            if (!EmpleadoExists(Empleado!.Id))
+            {
+                NavigationManager.NotFound();
+                return;
+            }
+            else
+            {
+                throw;
+            }
+        }
+
+        NavigationManager.NavigateTo("/empleados");
+    }
+
+    private bool EmpleadoExists(int id)
+    {
+        using var context = DbFactory.CreateDbContext();
+        return context.Empleado.Any(e => e.Id == id);
+    }
+}

@@ -1,0 +1,148 @@
+@page "/estudiantes/create"
+@using Microsoft.EntityFrameworkCore
+@using RegistroPersonas.Modelos
+@inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Create</PageTitle>
+
+<h1>Create</h1>
+
+<h2>Estudiante</h2>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <EditForm method="post" Model="Estudiante" OnValidSubmit="AddEstudiante" FormName="create" Enhance>
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert"/>
+            <div class="mb-3">
+                <label for="matricula" class="form-label">Matricula:</label> 
+                <InputText id="matricula" @bind-Value="Estudiante.Matricula" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Matricula" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="ocupacion" class="form-label">Ocupacion:</label> 
+                <InputText id="ocupacion" @bind-Value="Estudiante.Ocupacion" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Ocupacion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nombrepadre" class="form-label">NombrePadre:</label> 
+                <InputText id="nombrepadre" @bind-Value="Estudiante.NombrePadre" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.NombrePadre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nombremadre" class="form-label">NombreMadre:</label> 
+                <InputText id="nombremadre" @bind-Value="Estudiante.NombreMadre" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.NombreMadre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="tipocolegio" class="form-label">TipoColegio:</label> 
+                <InputText id="tipocolegio" @bind-Value="Estudiante.TipoColegio" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.TipoColegio" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="carrera" class="form-label">Carrera:</label> 
+                <InputText id="carrera" @bind-Value="Estudiante.Carrera" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Carrera" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="inactivo" class="form-label">Inactivo:</label> 
+                <InputCheckbox id="inactivo" @bind-Value="Estudiante.Inactivo" class="form-check-input" /> 
+                <ValidationMessage For="() => Estudiante.Inactivo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="nombre" class="form-label">Nombre:</label> 
+                <InputText id="nombre" @bind-Value="Estudiante.Nombre" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Estudiante.Nombre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="apellido" class="form-label">Apellido:</label> 
+                <InputText id="apellido" @bind-Value="Estudiante.Apellido" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Apellido" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="cedula" class="form-label">Cedula:</label> 
+                <InputText id="cedula" @bind-Value="Estudiante.Cedula" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Cedula" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <span class="text-danger">*</span>
+                <label for="fechanacimiento" class="form-label">FechaNacimiento:</label> 
+                <InputDate id="fechanacimiento" @bind-Value="Estudiante.FechaNacimiento" class="form-control" aria-required="true"/> 
+                <ValidationMessage For="() => Estudiante.FechaNacimiento" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="fechaingreso" class="form-label">FechaIngreso:</label> 
+                <InputDate id="fechaingreso" @bind-Value="Estudiante.FechaIngreso" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.FechaIngreso" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="sexo" class="form-label">Sexo:</label> 
+                <InputText id="sexo" @bind-Value="Estudiante.Sexo" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Sexo" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="estadocivil" class="form-label">EstadoCivil:</label> 
+                <InputText id="estadocivil" @bind-Value="Estudiante.EstadoCivil" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.EstadoCivil" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="tiposangre" class="form-label">TipoSangre:</label> 
+                <InputText id="tiposangre" @bind-Value="Estudiante.TipoSangre" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.TipoSangre" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="nacionalidad" class="form-label">Nacionalidad:</label> 
+                <InputText id="nacionalidad" @bind-Value="Estudiante.Nacionalidad" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Nacionalidad" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="religion" class="form-label">Religion:</label> 
+                <InputText id="religion" @bind-Value="Estudiante.Religion" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Religion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="telefono" class="form-label">Telefono:</label> 
+                <InputText id="telefono" @bind-Value="Estudiante.Telefono" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Telefono" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="email" class="form-label">Email:</label> 
+                <InputText id="email" @bind-Value="Estudiante.Email" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Email" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="direccion" class="form-label">Direccion:</label> 
+                <InputText id="direccion" @bind-Value="Estudiante.Direccion" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Direccion" class="text-danger" /> 
+            </div>        
+            <div class="mb-3">
+                <label for="observaciones" class="form-label">Observaciones:</label> 
+                <InputText id="observaciones" @bind-Value="Estudiante.Observaciones" class="form-control" /> 
+                <ValidationMessage For="() => Estudiante.Observaciones" class="text-danger" /> 
+            </div>        
+            <button type="submit" class="btn btn-primary">Create</button>
+        </EditForm>
+    </div>
+</div>
+
+<div>
+    <a href="/estudiantes">Back to List</a>
+</div>
+
+@code {
+    [SupplyParameterFromForm]
+    private Estudiante Estudiante { get; set; } = default!;
+
+    protected override void OnInitialized() => Estudiante ??= new();
+
+    // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
+    private async Task AddEstudiante()
+    {
+        using var context = DbFactory.CreateDbContext();
+        context.Estudiante.Add(Estudiante);
+        await context.SaveChangesAsync();
+        NavigationManager.NavigateTo("/estudiantes");
+    }
+}

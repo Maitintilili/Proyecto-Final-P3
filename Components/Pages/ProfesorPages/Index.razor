@@ -1,0 +1,60 @@
+@page "/profesores"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Microsoft.EntityFrameworkCore
+@using RegistroPersonas.Modelos
+@using RegistroPersonas.Modelos
+@implements IAsyncDisposable
+@inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
+@inject NavigationManager NavigationManager
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="profesors/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Profesor">
+    <PropertyColumn Property="profesor => profesor.Codigo" />
+    <PropertyColumn Property="profesor => profesor.Ocupacion" />
+    <PropertyColumn Property="profesor => profesor.TituloGrado" />
+    <PropertyColumn Property="profesor => profesor.GradoAcademico" />
+    <PropertyColumn Property="profesor => profesor.CategoriaProfesoral" />
+    <PropertyColumn Property="profesor => profesor.Facultad" />
+    <PropertyColumn Property="profesor => profesor.Inactivo" />
+    <PropertyColumn Property="profesor => profesor.Nombre" />
+    <PropertyColumn Property="profesor => profesor.Apellido" />
+    <PropertyColumn Property="profesor => profesor.Cedula" />
+    <PropertyColumn Property="profesor => profesor.FechaNacimiento" />
+    <PropertyColumn Property="profesor => profesor.FechaIngreso" />
+    <PropertyColumn Property="profesor => profesor.Sexo" />
+    <PropertyColumn Property="profesor => profesor.EstadoCivil" />
+    <PropertyColumn Property="profesor => profesor.TipoSangre" />
+    <PropertyColumn Property="profesor => profesor.Nacionalidad" />
+    <PropertyColumn Property="profesor => profesor.Religion" />
+    <PropertyColumn Property="profesor => profesor.Telefono" />
+    <PropertyColumn Property="profesor => profesor.Email" />
+    <PropertyColumn Property="profesor => profesor.Direccion" />
+    <PropertyColumn Property="profesor => profesor.Observaciones" />
+
+    <TemplateColumn Context="profesor">
+        <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: yellow; color: black"
+            href="@($"profesors/edit?id={profesor.Id}")">Edit</a>
+        <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: green; color: black"
+            href="@($"profesors/details?id={profesor.Id}")">Details</a>
+        <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: red; color: black"
+            href="@($"profesors/delete?id={profesor.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private AppDBContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}
