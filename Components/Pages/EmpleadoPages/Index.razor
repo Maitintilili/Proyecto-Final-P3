@@ -2,59 +2,63 @@
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using Microsoft.EntityFrameworkCore
 @using RegistroPersonas.Modelos
-@using RegistroPersonas.Modelos
 @implements IAsyncDisposable
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Empleados</PageTitle>
 
-<h1>Index</h1>
+<h1>Empleados</h1>
 
 <p>
-    <a href="empleados/create">Create New</a>
+    <a href="empleados/create">Registrar empleado</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Empleado">
-    <PropertyColumn Property="empleado => empleado.Codigo" />
-    <PropertyColumn Property="empleado => empleado.SalarioMensual" />
+<QuickGrid Class="table" Items="registrosActivos" Pagination="paginacion">
+    <PropertyColumn Property="empleado => empleado.Codigo" Title="Código" />
+    <PropertyColumn Property="empleado => empleado.SalarioMensual" Title="Salario mensual" />
     <PropertyColumn Property="empleado => empleado.Departamento" />
-    <PropertyColumn Property="empleado => empleado.NombreContactoEmergencia" />
-    <PropertyColumn Property="empleado => empleado.TelefonoContactoEmergencia" />
+    <PropertyColumn Property="empleado => empleado.NombreContactoEmergencia" Title="Nombre del contacto de emergencia" />
+    <PropertyColumn Property="empleado => empleado.TelefonoContactoEmergencia" Title="Teléfono del contacto de emergencia" />
     <PropertyColumn Property="empleado => empleado.AFP" />
     <PropertyColumn Property="empleado => empleado.ARS" />
-    <PropertyColumn Property="empleado => empleado.Inactivo" />
-    <PropertyColumn Property="empleado => empleado.Nombre" />
+    <PropertyColumn Property="empleado => empleado.Nombre" Sortable="true" IsDefaultSortColumn="true" />
     <PropertyColumn Property="empleado => empleado.Apellido" />
-    <PropertyColumn Property="empleado => empleado.Cedula" />
-    <PropertyColumn Property="empleado => empleado.FechaNacimiento" />
-    <PropertyColumn Property="empleado => empleado.FechaIngreso" />
+    <PropertyColumn Property="empleado => empleado.Cedula" Title="Cédula" />
+    <PropertyColumn Property="empleado => empleado.FechaNacimiento" Title="Fecha de nacimiento" Format="dd/MM/yyyy" />
+    <PropertyColumn Property="empleado => empleado.FechaIngreso" Title="Fecha de ingreso" Format="dd/MM/yyyy" />
     <PropertyColumn Property="empleado => empleado.Sexo" />
-    <PropertyColumn Property="empleado => empleado.EstadoCivil" />
-    <PropertyColumn Property="empleado => empleado.TipoSangre" />
+    <PropertyColumn Property="empleado => empleado.EstadoCivil" Title="Estado civil" />
+    <PropertyColumn Property="empleado => empleado.TipoSangre" Title="Tipo de sangre" />
     <PropertyColumn Property="empleado => empleado.Nacionalidad" />
-    <PropertyColumn Property="empleado => empleado.Religion" />
-    <PropertyColumn Property="empleado => empleado.Telefono" />
-    <PropertyColumn Property="empleado => empleado.Email" />
-    <PropertyColumn Property="empleado => empleado.Direccion" />
+    <PropertyColumn Property="empleado => empleado.Religion" Title="Religión" />
+    <PropertyColumn Property="empleado => empleado.Telefono" Title="Teléfono" />
+    <PropertyColumn Property="empleado => empleado.Email" Title="Correo electrónico" />
+    <PropertyColumn Property="empleado => empleado.Direccion" Title="Dirección" />
     <PropertyColumn Property="empleado => empleado.Observaciones" />
 
-    <TemplateColumn Context="empleado">
+    <TemplateColumn Title="Acciones" Context="empleado">
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: yellow; color: black"
-            href="@($"empleados/edit?id={empleado.Id}")">Edit</a>
+            href="@($"empleados/edit?id={empleado.Id}")">Editar</a>
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: green; color: black"
-            href="@($"empleados/details?id={empleado.Id}")">Details</a>
+            href="@($"empleados/details?id={empleado.Id}")">Ver detalles</a>
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: red; color: black"
-            href="@($"empleados/delete?id={empleado.Id}")">Delete</a>
+            href="@($"empleados/delete?id={empleado.Id}")">Desactivar</a>
     </TemplateColumn>
 </QuickGrid>
+<Paginator State="paginacion">
+    <SummaryTemplate>@paginacion.TotalItemCount registros</SummaryTemplate>
+</Paginator>
 
 @code {
+    private readonly PaginationState paginacion = new() { ItemsPerPage = 10 };
+    private IQueryable<Empleado> registrosActivos = default!;
     private AppDBContext context = default!;
 
     protected override void OnInitialized()
     {
         context = DbFactory.CreateDbContext();
+        registrosActivos = context.Empleado.AsNoTracking().Where(registro => !registro.Inactivo);
     }
 
     public async ValueTask DisposeAsync() => await context.DisposeAsync();

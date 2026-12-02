@@ -4,65 +4,69 @@
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Detalles de estudiante</PageTitle>
 
-<h1>Details</h1>
+<h1>Detalles de estudiante</h1>
 
 <div>
     <h2>Estudiante</h2>
     <hr />
     @if (estudiante is null)
     {
-        <p><em>Loading...</em></p>
+        <p><em>Cargando…</em></p>
     }
     else {
         <dl class="row">
-            <dt class="col-sm-2">Matricula</dt>
+            <dt class="col-sm-2">Matrícula</dt>
             <dd class="col-sm-10">@estudiante.Matricula</dd>
-            <dt class="col-sm-2">Ocupacion</dt>
+            <dt class="col-sm-2">Ocupación</dt>
             <dd class="col-sm-10">@estudiante.Ocupacion</dd>
-            <dt class="col-sm-2">NombrePadre</dt>
+            <dt class="col-sm-2">Nombre del padre</dt>
             <dd class="col-sm-10">@estudiante.NombrePadre</dd>
-            <dt class="col-sm-2">NombreMadre</dt>
+            <dt class="col-sm-2">Nombre de la madre</dt>
             <dd class="col-sm-10">@estudiante.NombreMadre</dd>
-            <dt class="col-sm-2">TipoColegio</dt>
+            <dt class="col-sm-2">Tipo de colegio</dt>
             <dd class="col-sm-10">@estudiante.TipoColegio</dd>
             <dt class="col-sm-2">Carrera</dt>
             <dd class="col-sm-10">@estudiante.Carrera</dd>
-            <dt class="col-sm-2">Inactivo</dt>
-            <dd class="col-sm-10">@estudiante.Inactivo</dd>
             <dt class="col-sm-2">Nombre</dt>
             <dd class="col-sm-10">@estudiante.Nombre</dd>
             <dt class="col-sm-2">Apellido</dt>
             <dd class="col-sm-10">@estudiante.Apellido</dd>
-            <dt class="col-sm-2">Cedula</dt>
+            <dt class="col-sm-2">Cédula</dt>
             <dd class="col-sm-10">@estudiante.Cedula</dd>
-            <dt class="col-sm-2">FechaNacimiento</dt>
-            <dd class="col-sm-10">@estudiante.FechaNacimiento</dd>
-            <dt class="col-sm-2">FechaIngreso</dt>
-            <dd class="col-sm-10">@estudiante.FechaIngreso</dd>
+            <dt class="col-sm-2">Fecha de nacimiento</dt>
+            <dd class="col-sm-10">@(estudiante.FechaNacimiento?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
+            <dt class="col-sm-2">Fecha de ingreso</dt>
+            <dd class="col-sm-10">@(estudiante.FechaIngreso?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
             <dt class="col-sm-2">Sexo</dt>
             <dd class="col-sm-10">@estudiante.Sexo</dd>
-            <dt class="col-sm-2">EstadoCivil</dt>
+            <dt class="col-sm-2">Estado civil</dt>
             <dd class="col-sm-10">@estudiante.EstadoCivil</dd>
-            <dt class="col-sm-2">TipoSangre</dt>
+            <dt class="col-sm-2">Tipo de sangre</dt>
             <dd class="col-sm-10">@estudiante.TipoSangre</dd>
             <dt class="col-sm-2">Nacionalidad</dt>
             <dd class="col-sm-10">@estudiante.Nacionalidad</dd>
-            <dt class="col-sm-2">Religion</dt>
+            <dt class="col-sm-2">Religión</dt>
             <dd class="col-sm-10">@estudiante.Religion</dd>
-            <dt class="col-sm-2">Telefono</dt>
+            <dt class="col-sm-2">Teléfono</dt>
             <dd class="col-sm-10">@estudiante.Telefono</dd>
-            <dt class="col-sm-2">Email</dt>
+            <dt class="col-sm-2">Correo electrónico</dt>
             <dd class="col-sm-10">@estudiante.Email</dd>
-            <dt class="col-sm-2">Direccion</dt>
+            <dt class="col-sm-2">Dirección</dt>
             <dd class="col-sm-10">@estudiante.Direccion</dd>
             <dt class="col-sm-2">Observaciones</dt>
             <dd class="col-sm-10">@estudiante.Observaciones</dd>
+            <dt class="col-sm-2">Departamento</dt>
+            <dd class="col-sm-10">@estudiante.Departamento</dd>
+            <dt class="col-sm-2">AFP</dt>
+            <dd class="col-sm-10">@estudiante.AFP</dd>
+            <dt class="col-sm-2">ARS</dt>
+            <dd class="col-sm-10">@estudiante.ARS</dd>
         </dl>
         <div>
-            <a href="@($"/estudiantes/edit?id={estudiante.Id}")">Edit</a> |
-            <a href="@($"/estudiantes")">Back to List</a>
+            <a href="@($"/estudiantes/edit?id={estudiante.Id}")">Editar</a> |
+            <a href="@($"/estudiantes")">Volver al listado</a>
         </div>
     }
 </div>
@@ -76,7 +80,7 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        estudiante = await context.Estudiante.FirstOrDefaultAsync(m => m.Id == Id);
+        estudiante = await context.Estudiante.FirstOrDefaultAsync(m => m.Id == Id && !m.Inactivo);
 
         if (estudiante is null)
         {

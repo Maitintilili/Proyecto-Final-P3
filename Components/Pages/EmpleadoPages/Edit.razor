@@ -4,15 +4,15 @@
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Edit</PageTitle>
+<PageTitle>Editar empleado</PageTitle>
 
-<h1>Edit</h1>
+<h1>Editar empleado</h1>
 
 <h2>Empleado</h2>
 <hr />
 @if (Empleado is null)
 {
-    <p><em>Loading...</em></p>
+    <p><em>Cargando…</em></p>
 }
 else
 {
@@ -23,130 +23,178 @@ else
                 <ValidationSummary role="alert"/>
                 <input type="hidden" name="Empleado.Id" value="@Empleado.Id" />
                 <div class="mb-3">
-                    <label for="codigo" class="form-label">Codigo:</label>
+                    <label for="codigo" class="form-label">Código:</label>
                     <InputText id="codigo" @bind-Value="Empleado.Codigo" class="form-control" />
                     <ValidationMessage For="() => Empleado.Codigo" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="salariomensual" class="form-label">SalarioMensual:</label>
+                    <label for="salariomensual" class="form-label">Salario mensual:</label>
                     <InputNumber id="salariomensual" @bind-Value="Empleado.SalarioMensual" class="form-control" />
                     <ValidationMessage For="() => Empleado.SalarioMensual" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="departamento" class="form-label">Departamento:</label>
-                    <InputText id="departamento" @bind-Value="Empleado.Departamento" class="form-control" />
+                    <InputSelect id="departamento" @bind-Value="Empleado.Departamento" class="form-select">
+                        <option value="">Selecciona un departamento</option>
+                        @foreach (var opcion in opcionesDepartamento)
+                        {
+                            <option value="@opcion.Nombre">@opcion.Nombre</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.Departamento" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="nombrecontactoemergencia" class="form-label">NombreContactoEmergencia:</label>
-                    <InputText id="nombrecontactoemergencia" @bind-Value="Empleado.NombreContactoEmergencia" class="form-control" />
+                    <label for="nombrecontactoemergencia" class="form-label">Nombre del contacto de emergencia:</label>
+                    <InputText id="nombrecontactoemergencia" @bind-Value="Empleado.NombreContactoEmergencia" class="form-control" type="text" />
                     <ValidationMessage For="() => Empleado.NombreContactoEmergencia" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="telefonocontactoemergencia" class="form-label">TelefonoContactoEmergencia:</label>
-                    <InputText id="telefonocontactoemergencia" @bind-Value="Empleado.TelefonoContactoEmergencia" class="form-control" />
+                    <label for="telefonocontactoemergencia" class="form-label">Teléfono del contacto de emergencia:</label>
+                    <InputText id="telefonocontactoemergencia" @bind-Value="Empleado.TelefonoContactoEmergencia" class="form-control" type="tel" />
                     <ValidationMessage For="() => Empleado.TelefonoContactoEmergencia" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="afp" class="form-label">AFP:</label>
-                    <InputText id="afp" @bind-Value="Empleado.AFP" class="form-control" />
+                    <InputSelect id="afp" @bind-Value="Empleado.AFP" class="form-select">
+                        <option value="">Selecciona una AFP</option>
+                        @foreach (var opcion in opcionesAfp)
+                        {
+                            <option value="@opcion.Nombre">@opcion.Nombre</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.AFP" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="ars" class="form-label">ARS:</label>
-                    <InputText id="ars" @bind-Value="Empleado.ARS" class="form-control" />
+                    <InputSelect id="ars" @bind-Value="Empleado.ARS" class="form-select">
+                        <option value="">Selecciona una ARS</option>
+                        @foreach (var opcion in opcionesArs)
+                        {
+                            <option value="@opcion.Nombre">@opcion.Nombre</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.ARS" class="text-danger" />
-                </div>
-                <div class="mb-3">
-                    <label for="inactivo" class="form-label">Inactivo:</label>
-                    <InputCheckbox id="inactivo" @bind-Value="Empleado.Inactivo" class="form-check-input" />
-                    <ValidationMessage For="() => Empleado.Inactivo" class="text-danger" />
                 </div>
                 <div class="mb-3">
                 <span class="text-danger">*</span>
                     <label for="nombre" class="form-label">Nombre:</label>
-                    <InputText id="nombre" @bind-Value="Empleado.Nombre" class="form-control" aria-required="true"/>
+                    <InputText id="nombre" @bind-Value="Empleado.Nombre" class="form-control" required maxlength="40" />
                     <ValidationMessage For="() => Empleado.Nombre" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="apellido" class="form-label">Apellido:</label>
-                    <InputText id="apellido" @bind-Value="Empleado.Apellido" class="form-control" />
+                    <InputText id="apellido" @bind-Value="Empleado.Apellido" class="form-control" maxlength="40" />
                     <ValidationMessage For="() => Empleado.Apellido" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="cedula" class="form-label">Cedula:</label>
+                    <label for="cedula" class="form-label">Cédula:</label>
                     <InputText id="cedula" @bind-Value="Empleado.Cedula" class="form-control" />
                     <ValidationMessage For="() => Empleado.Cedula" class="text-danger" />
                 </div>
                 <div class="mb-3">
                 <span class="text-danger">*</span>
-                    <label for="fechanacimiento" class="form-label">FechaNacimiento:</label>
-                    <InputDate id="fechanacimiento" @bind-Value="Empleado.FechaNacimiento" class="form-control" aria-required="true"/>
+                    <label for="fechanacimiento" class="form-label">Fecha de nacimiento:</label>
+                    <InputDate id="fechanacimiento" @bind-Value="Empleado.FechaNacimiento" class="form-control" required/>
                     <ValidationMessage For="() => Empleado.FechaNacimiento" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="fechaingreso" class="form-label">FechaIngreso:</label>
+                    <label for="fechaingreso" class="form-label">Fecha de ingreso:</label>
                     <InputDate id="fechaingreso" @bind-Value="Empleado.FechaIngreso" class="form-control" />
                     <ValidationMessage For="() => Empleado.FechaIngreso" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="sexo" class="form-label">Sexo:</label>
-                    <InputText id="sexo" @bind-Value="Empleado.Sexo" class="form-control" />
-                    <ValidationMessage For="() => Empleado.Sexo" class="text-danger" />
-                </div>
+                    <label for="Sexo" class="form-label">Sexo:</label> 
+                    <InputSelect id="sexo" @bind-Value="Empleado.Sexo" class="form-select">
+                        <option value="">Seleccione su sexo</option>
+                        @foreach (var item in Constantes.Sexos)
+                        {
+                            <option value="@item">@item</option>
+                        }
+                    </InputSelect>
+                </div> 
                 <div class="mb-3">
-                    <label for="estadocivil" class="form-label">EstadoCivil:</label>
-                    <InputText id="estadocivil" @bind-Value="Empleado.EstadoCivil" class="form-control" />
+                    <label for="estadocivil" class="form-label">Estado civil:</label>
+                    <InputSelect id="estadocivil" @bind-Value="Empleado.EstadoCivil" class="form-select">
+                        <option value="">Selecciona una opción</option>
+                        @foreach (var opcion in Constantes.EstadosCiviles)
+                        {
+                            <option value="@opcion">@opcion</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.EstadoCivil" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="tiposangre" class="form-label">TipoSangre:</label>
-                    <InputText id="tiposangre" @bind-Value="Empleado.TipoSangre" class="form-control" />
+                    <label for="tiposangre" class="form-label">Tipo de sangre:</label>
+                    <InputSelect id="tiposangre" @bind-Value="Empleado.TipoSangre" class="form-select">
+                        <option value="">Selecciona una opción</option>
+                        @foreach (var opcion in Constantes.TipoSangre)
+                        {
+                            <option value="@opcion">@opcion</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.TipoSangre" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="nacionalidad" class="form-label">Nacionalidad:</label>
-                    <InputText id="nacionalidad" @bind-Value="Empleado.Nacionalidad" class="form-control" />
+                    <InputSelect id="nacionalidad" @bind-Value="Empleado.Nacionalidad" class="form-select">
+                        <option value="">Selecciona una nacionalidad</option>
+                        @foreach (var opcion in opcionesNacionalidad)
+                        {
+                            <option value="@opcion.Nombre">@opcion.Nombre</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.Nacionalidad" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="religion" class="form-label">Religion:</label>
-                    <InputText id="religion" @bind-Value="Empleado.Religion" class="form-control" />
+                    <label for="religion" class="form-label">Religión:</label>
+                    <InputSelect id="religion" @bind-Value="Empleado.Religion" class="form-select">
+                        <option value="">Selecciona una religión</option>
+                        @foreach (var opcion in opcionesReligion)
+                        {
+                            <option value="@opcion.Nombre">@opcion.Nombre</option>
+                        }
+                    </InputSelect>
                     <ValidationMessage For="() => Empleado.Religion" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="telefono" class="form-label">Telefono:</label>
-                    <InputText id="telefono" @bind-Value="Empleado.Telefono" class="form-control" />
+                    <label for="telefono" class="form-label">Teléfono:</label>
+                    <InputText id="telefono" @bind-Value="Empleado.Telefono" class="form-control" type="tel" />
                     <ValidationMessage For="() => Empleado.Telefono" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email:</label>
-                    <InputText id="email" @bind-Value="Empleado.Email" class="form-control" />
+                    <label for="email" class="form-label">Correo electrónico:</label>
+                    <InputText id="email" type="email" @bind-Value="Empleado.Email" class="form-control" />
                     <ValidationMessage For="() => Empleado.Email" class="text-danger" />
                 </div>
                 <div class="mb-3">
-                    <label for="direccion" class="form-label">Direccion:</label>
-                    <InputText id="direccion" @bind-Value="Empleado.Direccion" class="form-control" />
+                    <label for="direccion" class="form-label">Dirección:</label>
+                    <InputText id="direccion" @bind-Value="Empleado.Direccion" class="form-control" maxlength="100" />
                     <ValidationMessage For="() => Empleado.Direccion" class="text-danger" />
                 </div>
                 <div class="mb-3">
                     <label for="observaciones" class="form-label">Observaciones:</label>
-                    <InputText id="observaciones" @bind-Value="Empleado.Observaciones" class="form-control" />
+                    <InputTextArea id="observaciones" @bind-Value="Empleado.Observaciones" class="form-control" rows="4" />
                     <ValidationMessage For="() => Empleado.Observaciones" class="text-danger" />
                 </div>
-                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
             </EditForm>
         </div>
     </div>
 }
 
 <div>
-    <a href="/empleados">Back to List</a>
+    <a href="/empleados">Volver al listado</a>
 </div>
 
 @code {
     [SupplyParameterFromQuery]
     private int Id { get; set; }
+
+    private List<ARS> opcionesArs = new();
+    private List<AFP> opcionesAfp = new();
+    private List<Religion> opcionesReligion = new();
+    private List<Departamento> opcionesDepartamento = new();
+    private List<Nacionalidad> opcionesNacionalidad = new();
 
     [SupplyParameterFromForm]
     private Empleado? Empleado { get; set; }
@@ -154,10 +202,34 @@ else
     [PersistentState]
     public Empleado? EmpleadoState { get; set; }
 
+    
+
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        Empleado ??= EmpleadoState ??= await context.Empleado.FirstOrDefaultAsync(m => m.Id == Id);
+
+        opcionesArs = await context.Ars
+            .OrderBy(ars => ars.Nombre)
+            .ToListAsync();
+
+        opcionesAfp = await context.Afps
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesReligion = await context.Religiones
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesDepartamento = await context.Departamentos
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesNacionalidad = await context.Nacionalidades
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+
+        Empleado ??= EmpleadoState ??= await context.Empleado.FirstOrDefaultAsync(m => m.Id == Id && !m.Inactivo);
 
         if (Empleado is null)
         {
@@ -170,7 +242,9 @@ else
     private async Task UpdateEmpleado()
     {
         using var context = DbFactory.CreateDbContext();
-        context.Attach(Empleado!).State = EntityState.Modified;
+        var entry = context.Attach(Empleado!);
+        entry.State = EntityState.Modified;
+        entry.Property(registro => registro.Inactivo).IsModified = false;
 
         try
         {

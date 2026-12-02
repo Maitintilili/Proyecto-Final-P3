@@ -4,65 +4,69 @@
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Detalles de profesor</PageTitle>
 
-<h1>Details</h1>
+<h1>Detalles de profesor</h1>
 
 <div>
     <h2>Profesor</h2>
     <hr />
     @if (profesor is null)
     {
-        <p><em>Loading...</em></p>
+        <p><em>Cargando…</em></p>
     }
     else {
         <dl class="row">
-            <dt class="col-sm-2">Codigo</dt>
+            <dt class="col-sm-2">Código</dt>
             <dd class="col-sm-10">@profesor.Codigo</dd>
-            <dt class="col-sm-2">Ocupacion</dt>
+            <dt class="col-sm-2">Ocupación</dt>
             <dd class="col-sm-10">@profesor.Ocupacion</dd>
-            <dt class="col-sm-2">TituloGrado</dt>
+            <dt class="col-sm-2">Título de la carrera de grado</dt>
             <dd class="col-sm-10">@profesor.TituloGrado</dd>
-            <dt class="col-sm-2">GradoAcademico</dt>
+            <dt class="col-sm-2">Mayor grado académico alcanzado</dt>
             <dd class="col-sm-10">@profesor.GradoAcademico</dd>
-            <dt class="col-sm-2">CategoriaProfesoral</dt>
+            <dt class="col-sm-2">Categoría profesoral</dt>
             <dd class="col-sm-10">@profesor.CategoriaProfesoral</dd>
             <dt class="col-sm-2">Facultad</dt>
             <dd class="col-sm-10">@profesor.Facultad</dd>
-            <dt class="col-sm-2">Inactivo</dt>
-            <dd class="col-sm-10">@profesor.Inactivo</dd>
             <dt class="col-sm-2">Nombre</dt>
             <dd class="col-sm-10">@profesor.Nombre</dd>
             <dt class="col-sm-2">Apellido</dt>
             <dd class="col-sm-10">@profesor.Apellido</dd>
-            <dt class="col-sm-2">Cedula</dt>
+            <dt class="col-sm-2">Cédula</dt>
             <dd class="col-sm-10">@profesor.Cedula</dd>
-            <dt class="col-sm-2">FechaNacimiento</dt>
-            <dd class="col-sm-10">@profesor.FechaNacimiento</dd>
-            <dt class="col-sm-2">FechaIngreso</dt>
-            <dd class="col-sm-10">@profesor.FechaIngreso</dd>
+            <dt class="col-sm-2">Fecha de nacimiento</dt>
+            <dd class="col-sm-10">@(profesor.FechaNacimiento?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
+            <dt class="col-sm-2">Fecha de ingreso</dt>
+            <dd class="col-sm-10">@(profesor.FechaIngreso?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
             <dt class="col-sm-2">Sexo</dt>
             <dd class="col-sm-10">@profesor.Sexo</dd>
-            <dt class="col-sm-2">EstadoCivil</dt>
+            <dt class="col-sm-2">Estado civil</dt>
             <dd class="col-sm-10">@profesor.EstadoCivil</dd>
-            <dt class="col-sm-2">TipoSangre</dt>
+            <dt class="col-sm-2">Tipo de sangre</dt>
             <dd class="col-sm-10">@profesor.TipoSangre</dd>
             <dt class="col-sm-2">Nacionalidad</dt>
             <dd class="col-sm-10">@profesor.Nacionalidad</dd>
-            <dt class="col-sm-2">Religion</dt>
+            <dt class="col-sm-2">Religión</dt>
             <dd class="col-sm-10">@profesor.Religion</dd>
-            <dt class="col-sm-2">Telefono</dt>
+            <dt class="col-sm-2">Teléfono</dt>
             <dd class="col-sm-10">@profesor.Telefono</dd>
-            <dt class="col-sm-2">Email</dt>
+            <dt class="col-sm-2">Correo electrónico</dt>
             <dd class="col-sm-10">@profesor.Email</dd>
-            <dt class="col-sm-2">Direccion</dt>
+            <dt class="col-sm-2">Dirección</dt>
             <dd class="col-sm-10">@profesor.Direccion</dd>
             <dt class="col-sm-2">Observaciones</dt>
             <dd class="col-sm-10">@profesor.Observaciones</dd>
+            <dt class="col-sm-2">Departamento</dt>
+            <dd class="col-sm-10">@profesor.Departamento</dd>
+            <dt class="col-sm-2">AFP</dt>
+            <dd class="col-sm-10">@profesor.AFP</dd>
+            <dt class="col-sm-2">ARS</dt>
+            <dd class="col-sm-10">@profesor.ARS</dd>
         </dl>
         <div>
-            <a href="@($"/profesors/edit?id={profesor.Id}")">Edit</a> |
-            <a href="@($"/profesors")">Back to List</a>
+            <a href="@($"/profesores/edit?id={profesor.Id}")">Editar</a> |
+            <a href="@($"/profesores")">Volver al listado</a>
         </div>
     }
 </div>
@@ -76,7 +80,7 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        profesor = await context.Profesor.FirstOrDefaultAsync(m => m.Id == Id);
+        profesor = await context.Profesor.FirstOrDefaultAsync(m => m.Id == Id && !m.Inactivo);
 
         if (profesor is null)
         {

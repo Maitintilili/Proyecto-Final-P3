@@ -4,9 +4,9 @@
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Create</PageTitle>
+<PageTitle>Registrar profesor</PageTitle>
 
-<h1>Create</h1>
+<h1>Registrar profesor</h1>
 
 <h2>Profesor</h2>
 <hr />
@@ -16,133 +16,260 @@
             <DataAnnotationsValidator />
             <ValidationSummary class="text-danger" role="alert"/>
             <div class="mb-3">
-                <label for="codigo" class="form-label">Codigo:</label> 
+                <label for="codigo" class="form-label">Código:</label> 
                 <InputText id="codigo" @bind-Value="Profesor.Codigo" class="form-control" /> 
                 <ValidationMessage For="() => Profesor.Codigo" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="ocupacion" class="form-label">Ocupacion:</label> 
-                <InputText id="ocupacion" @bind-Value="Profesor.Ocupacion" class="form-control" /> 
+                <label for="ocupacion" class="form-label">Ocupación:</label> 
+                <InputSelect id="ocupacion" @bind-Value="Profesor.Ocupacion" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in opcionesOcupacion)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.Ocupacion" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="titulogrado" class="form-label">TituloGrado:</label> 
+                <label for="titulogrado" class="form-label">Título de la carrera de grado:</label> 
                 <InputText id="titulogrado" @bind-Value="Profesor.TituloGrado" class="form-control" /> 
                 <ValidationMessage For="() => Profesor.TituloGrado" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="gradoacademico" class="form-label">GradoAcademico:</label> 
-                <InputText id="gradoacademico" @bind-Value="Profesor.GradoAcademico" class="form-control" /> 
+                <label for="gradoacademico" class="form-label">Mayor grado académico alcanzado:</label> 
+                <InputSelect id="gradoacademico" @bind-Value="Profesor.GradoAcademico" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in opcionesGradoAcademico)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.GradoAcademico" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="categoriaprofesoral" class="form-label">CategoriaProfesoral:</label> 
-                <InputText id="categoriaprofesoral" @bind-Value="Profesor.CategoriaProfesoral" class="form-control" /> 
+                <label for="categoriaprofesoral" class="form-label">Categoría profesoral:</label> 
+                <InputSelect id="categoriaprofesoral" @bind-Value="Profesor.CategoriaProfesoral" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in Constantes.CategoriasProfesorales)
+                    {
+                        <option value="@opcion">@opcion</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.CategoriaProfesoral" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="facultad" class="form-label">Facultad:</label> 
-                <InputText id="facultad" @bind-Value="Profesor.Facultad" class="form-control" /> 
+                <InputSelect id="facultad" @bind-Value="Profesor.Facultad" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in opcionesFacultad)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.Facultad" class="text-danger" /> 
-            </div>        
-            <div class="mb-3">
-                <label for="inactivo" class="form-label">Inactivo:</label> 
-                <InputCheckbox id="inactivo" @bind-Value="Profesor.Inactivo" class="form-check-input" /> 
-                <ValidationMessage For="() => Profesor.Inactivo" class="text-danger" /> 
-            </div>        
+            </div>            
             <div class="mb-3">
                 <span class="text-danger">*</span>
                 <label for="nombre" class="form-label">Nombre:</label> 
-                <InputText id="nombre" @bind-Value="Profesor.Nombre" class="form-control" aria-required="true"/> 
+                <InputText id="nombre" @bind-Value="Profesor.Nombre" class="form-control" required maxlength="40" /> 
                 <ValidationMessage For="() => Profesor.Nombre" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="apellido" class="form-label">Apellido:</label> 
-                <InputText id="apellido" @bind-Value="Profesor.Apellido" class="form-control" /> 
+                <InputText id="apellido" @bind-Value="Profesor.Apellido" class="form-control" maxlength="40" /> 
                 <ValidationMessage For="() => Profesor.Apellido" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="cedula" class="form-label">Cedula:</label> 
+                <label for="cedula" class="form-label">Cédula:</label> 
                 <InputText id="cedula" @bind-Value="Profesor.Cedula" class="form-control" /> 
                 <ValidationMessage For="() => Profesor.Cedula" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <span class="text-danger">*</span>
-                <label for="fechanacimiento" class="form-label">FechaNacimiento:</label> 
-                <InputDate id="fechanacimiento" @bind-Value="Profesor.FechaNacimiento" class="form-control" aria-required="true"/> 
+                <label for="fechanacimiento" class="form-label">Fecha de nacimiento:</label> 
+                <InputDate id="fechanacimiento" @bind-Value="Profesor.FechaNacimiento" class="form-control" required/> 
                 <ValidationMessage For="() => Profesor.FechaNacimiento" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="fechaingreso" class="form-label">FechaIngreso:</label> 
+                <label for="fechaingreso" class="form-label">Fecha de ingreso:</label> 
                 <InputDate id="fechaingreso" @bind-Value="Profesor.FechaIngreso" class="form-control" /> 
                 <ValidationMessage For="() => Profesor.FechaIngreso" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="sexo" class="form-label">Sexo:</label> 
-                <InputText id="sexo" @bind-Value="Profesor.Sexo" class="form-control" /> 
-                <ValidationMessage For="() => Profesor.Sexo" class="text-danger" /> 
-            </div>        
+                <label for="Sexo" class="form-label">Sexo:</label> 
+                <InputSelect id="sexo" @bind-Value="Profesor.Sexo" class="form-select">
+                    <option value="">Seleccione su sexo</option>
+                    @foreach (var item in Constantes.Sexos)
+                    {
+                        <option value="@item">@item</option>
+                    }
+                </InputSelect>
+            </div>      
             <div class="mb-3">
-                <label for="estadocivil" class="form-label">EstadoCivil:</label> 
-                <InputText id="estadocivil" @bind-Value="Profesor.EstadoCivil" class="form-control" /> 
+                <label for="estadocivil" class="form-label">Estado civil:</label> 
+                <InputSelect id="estadocivil" @bind-Value="Profesor.EstadoCivil" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in Constantes.EstadosCiviles)
+                    {
+                        <option value="@opcion">@opcion</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.EstadoCivil" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="tiposangre" class="form-label">TipoSangre:</label> 
-                <InputText id="tiposangre" @bind-Value="Profesor.TipoSangre" class="form-control" /> 
+                <label for="tiposangre" class="form-label">Tipo de sangre:</label> 
+                <InputSelect id="tiposangre" @bind-Value="Profesor.TipoSangre" class="form-select">
+                    <option value="">Selecciona una opción</option>
+                    @foreach (var opcion in Constantes.TipoSangre)
+                    {
+                        <option value="@opcion">@opcion</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.TipoSangre" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="nacionalidad" class="form-label">Nacionalidad:</label> 
-                <InputText id="nacionalidad" @bind-Value="Profesor.Nacionalidad" class="form-control" /> 
+                <InputSelect id="nacionalidad" @bind-Value="Profesor.Nacionalidad" class="form-select">
+                    <option value="">Selecciona una nacionalidad</option>
+                    @foreach (var opcion in opcionesNacionalidad)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.Nacionalidad" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="religion" class="form-label">Religion:</label> 
-                <InputText id="religion" @bind-Value="Profesor.Religion" class="form-control" /> 
+                <label for="religion" class="form-label">Religión:</label> 
+                <InputSelect id="religion" @bind-Value="Profesor.Religion" class="form-select">
+                    <option value="">Selecciona una religión</option>
+                    @foreach (var opcion in opcionesReligion)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
                 <ValidationMessage For="() => Profesor.Religion" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="telefono" class="form-label">Telefono:</label> 
-                <InputText id="telefono" @bind-Value="Profesor.Telefono" class="form-control" /> 
+                <label for="telefono" class="form-label">Teléfono:</label> 
+                <InputText id="telefono" @bind-Value="Profesor.Telefono" class="form-control" type="tel" /> 
                 <ValidationMessage For="() => Profesor.Telefono" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="email" class="form-label">Email:</label> 
-                <InputText id="email" @bind-Value="Profesor.Email" class="form-control" /> 
+                <label for="email" class="form-label">Correo electrónico:</label> 
+                <InputText id="email" type="email" @bind-Value="Profesor.Email" class="form-control" /> 
                 <ValidationMessage For="() => Profesor.Email" class="text-danger" /> 
             </div>        
             <div class="mb-3">
-                <label for="direccion" class="form-label">Direccion:</label> 
-                <InputText id="direccion" @bind-Value="Profesor.Direccion" class="form-control" /> 
+                <label for="direccion" class="form-label">Dirección:</label> 
+                <InputText id="direccion" @bind-Value="Profesor.Direccion" class="form-control" maxlength="100" /> 
                 <ValidationMessage For="() => Profesor.Direccion" class="text-danger" /> 
             </div>        
             <div class="mb-3">
                 <label for="observaciones" class="form-label">Observaciones:</label> 
-                <InputText id="observaciones" @bind-Value="Profesor.Observaciones" class="form-control" /> 
+                <InputTextArea id="observaciones" @bind-Value="Profesor.Observaciones" class="form-control" rows="4" /> 
                 <ValidationMessage For="() => Profesor.Observaciones" class="text-danger" /> 
             </div>        
-            <button type="submit" class="btn btn-primary">Create</button>
+            <div class="mb-3">
+                <label for="departamento" class="form-label">Departamento:</label>
+                <InputSelect id="departamento" @bind-Value="Profesor.Departamento" class="form-select">
+                    <option value="">Selecciona un departamento</option>
+                    @foreach (var opcion in opcionesDepartamento)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Profesor.Departamento" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="afp" class="form-label">AFP:</label>
+                <InputSelect id="afp" @bind-Value="Profesor.AFP" class="form-select">
+                    <option value="">Selecciona una AFP</option>
+                    @foreach (var opcion in opcionesAfp)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Profesor.AFP" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="ars" class="form-label">ARS:</label>
+                <InputSelect id="ars" @bind-Value="Profesor.ARS" class="form-select">
+                    <option value="">Selecciona una ARS</option>
+                    @foreach (var opcion in opcionesArs)
+                    {
+                        <option value="@opcion.Nombre">@opcion.Nombre</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="() => Profesor.ARS" class="text-danger" />
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar</button>
         </EditForm>
     </div>
 </div>
 
 <div>
-    <a href="/profesors">Back to List</a>
+    <a href="/profesores">Volver al listado</a>
 </div>
 
 @code {
+    private List<Departamento> opcionesDepartamento = new();
+    private List<AFP> opcionesAfp = new();
+    private List<ARS> opcionesArs = new();
+    private List<Nacionalidad> opcionesNacionalidad = new();
+    private List<Ocupacion> opcionesOcupacion = new();
+    private List<GradoAcademico> opcionesGradoAcademico = new();
+    private List<Facultad> opcionesFacultad = new();
+    private List<Religion> opcionesReligion = new();
+
     [SupplyParameterFromForm]
     private Profesor Profesor { get; set; } = default!;
 
-    protected override void OnInitialized() => Profesor ??= new();
+    protected override async Task OnInitializedAsync()
+    {
+        Profesor ??= new();
+        using var context = DbFactory.CreateDbContext();
+        opcionesDepartamento = await context.Departamentos
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesAfp = await context.Afps
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesArs = await context.Ars
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesNacionalidad = await context.Nacionalidades
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesOcupacion = await context.Ocupaciones
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesGradoAcademico = await context.GradosAcademicos
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesFacultad = await context.Facultades
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+        opcionesReligion = await context.Religiones
+            .Where(opcion => !opcion.Inactivo)
+            .OrderBy(opcion => opcion.Nombre)
+            .ToListAsync();
+    }
 
     // To protect from overposting attacks, see https://learn.microsoft.com/aspnet/core/blazor/forms/#mitigate-overposting-attacks.
     private async Task AddProfesor()
     {
         using var context = DbFactory.CreateDbContext();
+        Profesor.Inactivo = false;
         context.Profesor.Add(Profesor);
         await context.SaveChangesAsync();
-        NavigationManager.NavigateTo("/profesors");
+        NavigationManager.NavigateTo("/profesores");
     }
 }

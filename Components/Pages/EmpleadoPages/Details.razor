@@ -4,67 +4,65 @@
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Details</PageTitle>
+<PageTitle>Detalles de empleado</PageTitle>
 
-<h1>Details</h1>
+<h1>Detalles de empleado</h1>
 
 <div>
     <h2>Empleado</h2>
     <hr />
     @if (empleado is null)
     {
-        <p><em>Loading...</em></p>
+        <p><em>Cargando…</em></p>
     }
     else {
         <dl class="row">
-            <dt class="col-sm-2">Codigo</dt>
+            <dt class="col-sm-2">Código</dt>
             <dd class="col-sm-10">@empleado.Codigo</dd>
-            <dt class="col-sm-2">SalarioMensual</dt>
+            <dt class="col-sm-2">Salario mensual</dt>
             <dd class="col-sm-10">@empleado.SalarioMensual</dd>
             <dt class="col-sm-2">Departamento</dt>
             <dd class="col-sm-10">@empleado.Departamento</dd>
-            <dt class="col-sm-2">NombreContactoEmergencia</dt>
+            <dt class="col-sm-2">Nombre del contacto de emergencia</dt>
             <dd class="col-sm-10">@empleado.NombreContactoEmergencia</dd>
-            <dt class="col-sm-2">TelefonoContactoEmergencia</dt>
+            <dt class="col-sm-2">Teléfono del contacto de emergencia</dt>
             <dd class="col-sm-10">@empleado.TelefonoContactoEmergencia</dd>
             <dt class="col-sm-2">AFP</dt>
             <dd class="col-sm-10">@empleado.AFP</dd>
             <dt class="col-sm-2">ARS</dt>
             <dd class="col-sm-10">@empleado.ARS</dd>
-            <dt class="col-sm-2">Inactivo</dt>
-            <dd class="col-sm-10">@empleado.Inactivo</dd>
             <dt class="col-sm-2">Nombre</dt>
             <dd class="col-sm-10">@empleado.Nombre</dd>
             <dt class="col-sm-2">Apellido</dt>
             <dd class="col-sm-10">@empleado.Apellido</dd>
-            <dt class="col-sm-2">Cedula</dt>
+            <dt class="col-sm-2">Cédula</dt>
             <dd class="col-sm-10">@empleado.Cedula</dd>
-            <dt class="col-sm-2">FechaNacimiento</dt>
-            <dd class="col-sm-10">@empleado.FechaNacimiento</dd>
-            <dt class="col-sm-2">FechaIngreso</dt>
-            <dd class="col-sm-10">@empleado.FechaIngreso</dd>
+            <dt class="col-sm-2">Fecha de nacimiento</dt>
+            <dd class="col-sm-10">@(empleado.FechaNacimiento?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
+            <dt class="col-sm-2">Fecha de ingreso</dt>
+            <dd class="col-sm-10">@(empleado.FechaIngreso?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture))</dd>
             <dt class="col-sm-2">Sexo</dt>
             <dd class="col-sm-10">@empleado.Sexo</dd>
-            <dt class="col-sm-2">EstadoCivil</dt>
+            <dt class="col-sm-2">Estado civil</dt>
             <dd class="col-sm-10">@empleado.EstadoCivil</dd>
-            <dt class="col-sm-2">TipoSangre</dt>
+            <dt class="col-sm-2">Tipo de sangre</dt>
             <dd class="col-sm-10">@empleado.TipoSangre</dd>
             <dt class="col-sm-2">Nacionalidad</dt>
             <dd class="col-sm-10">@empleado.Nacionalidad</dd>
-            <dt class="col-sm-2">Religion</dt>
+            <dt class="col-sm-2">Religión</dt>
             <dd class="col-sm-10">@empleado.Religion</dd>
-            <dt class="col-sm-2">Telefono</dt>
+            <dt class="col-sm-2">Teléfono</dt>
             <dd class="col-sm-10">@empleado.Telefono</dd>
-            <dt class="col-sm-2">Email</dt>
+            <dt class="col-sm-2">Correo electrónico</dt>
             <dd class="col-sm-10">@empleado.Email</dd>
-            <dt class="col-sm-2">Direccion</dt>
+            <dt class="col-sm-2">Dirección</dt>
             <dd class="col-sm-10">@empleado.Direccion</dd>
             <dt class="col-sm-2">Observaciones</dt>
             <dd class="col-sm-10">@empleado.Observaciones</dd>
         </dl>
         <div>
-            <a href="@($"/empleados/edit?id={empleado.Id}")">Edit</a> |
-            <a href="@($"/empleados")">Back to List</a>
+            <a href="@($"/empleados/edit?id={empleado.Id}")">Editar</a> |
+            <a href="@($"/empleados")">Volver al listado</a>
         </div>
     }
 </div>
@@ -78,7 +76,7 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        empleado = await context.Empleado.FirstOrDefaultAsync(m => m.Id == Id);
+        empleado = await context.Empleado.FirstOrDefaultAsync(m => m.Id == Id && !m.Inactivo);
 
         if (empleado is null)
         {

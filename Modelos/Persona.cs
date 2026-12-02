@@ -9,6 +9,18 @@ public abstract class Persona
     public int Id { get; set; }
     public bool Inactivo { get; set; }
 
+    [Display(Name = "Departamento")]
+    [StringLength(50, ErrorMessage = "El campo {0} admite hasta {1} caracteres.")]
+    public string? Departamento { get; set; }
+
+    [Display(Name = "AFP")]
+    [StringLength(50, ErrorMessage = "El campo {0} admite hasta {1} caracteres.")]
+    public string? AFP { get; set; }
+
+    [Display(Name = "ARS")]
+    [StringLength(50, ErrorMessage = "El campo {0} admite hasta {1} caracteres.")]
+    public string? ARS { get; set; }
+
     [Display(Name = "Nombre")]
     [Required(ErrorMessage = "El campo {0} es obligatorio.")]
     [StringLength(40, ErrorMessage = "El campo {0} admite hasta {1} caracteres.")]

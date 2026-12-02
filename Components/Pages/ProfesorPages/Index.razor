@@ -2,58 +2,62 @@
 @using Microsoft.AspNetCore.Components.QuickGrid
 @using Microsoft.EntityFrameworkCore
 @using RegistroPersonas.Modelos
-@using RegistroPersonas.Modelos
 @implements IAsyncDisposable
 @inject IDbContextFactory<RegistroPersonas.Modelos.AppDBContext> DbFactory
 @inject NavigationManager NavigationManager
 
-<PageTitle>Index</PageTitle>
+<PageTitle>Profesores</PageTitle>
 
-<h1>Index</h1>
+<h1>Profesores</h1>
 
 <p>
-    <a href="profesors/create">Create New</a>
+    <a href="profesores/create">Registrar profesor</a>
 </p>
 
-<QuickGrid Class="table" Items="context.Profesor">
-    <PropertyColumn Property="profesor => profesor.Codigo" />
-    <PropertyColumn Property="profesor => profesor.Ocupacion" />
-    <PropertyColumn Property="profesor => profesor.TituloGrado" />
-    <PropertyColumn Property="profesor => profesor.GradoAcademico" />
-    <PropertyColumn Property="profesor => profesor.CategoriaProfesoral" />
+<QuickGrid Class="table" Items="registrosActivos" Pagination="paginacion">
+    <PropertyColumn Property="profesor => profesor.Codigo" Title="Código" />
+    <PropertyColumn Property="profesor => profesor.Ocupacion" Title="Ocupación" />
+    <PropertyColumn Property="profesor => profesor.TituloGrado" Title="Título de la carrera de grado" />
+    <PropertyColumn Property="profesor => profesor.GradoAcademico" Title="Mayor grado académico alcanzado" />
+    <PropertyColumn Property="profesor => profesor.CategoriaProfesoral" Title="Categoría profesoral" />
     <PropertyColumn Property="profesor => profesor.Facultad" />
-    <PropertyColumn Property="profesor => profesor.Inactivo" />
-    <PropertyColumn Property="profesor => profesor.Nombre" />
+    <PropertyColumn Property="profesor => profesor.Nombre" Sortable="true" IsDefaultSortColumn="true" />
     <PropertyColumn Property="profesor => profesor.Apellido" />
-    <PropertyColumn Property="profesor => profesor.Cedula" />
-    <PropertyColumn Property="profesor => profesor.FechaNacimiento" />
-    <PropertyColumn Property="profesor => profesor.FechaIngreso" />
+    <PropertyColumn Property="profesor => profesor.Cedula" Title="Cédula" />
+    <PropertyColumn Property="profesor => profesor.FechaNacimiento" Title="Fecha de nacimiento" Format="dd/MM/yyyy" />
+    <PropertyColumn Property="profesor => profesor.FechaIngreso" Title="Fecha de ingreso" Format="dd/MM/yyyy" />
     <PropertyColumn Property="profesor => profesor.Sexo" />
-    <PropertyColumn Property="profesor => profesor.EstadoCivil" />
-    <PropertyColumn Property="profesor => profesor.TipoSangre" />
+    <PropertyColumn Property="profesor => profesor.EstadoCivil" Title="Estado civil" />
+    <PropertyColumn Property="profesor => profesor.TipoSangre" Title="Tipo de sangre" />
     <PropertyColumn Property="profesor => profesor.Nacionalidad" />
-    <PropertyColumn Property="profesor => profesor.Religion" />
-    <PropertyColumn Property="profesor => profesor.Telefono" />
-    <PropertyColumn Property="profesor => profesor.Email" />
-    <PropertyColumn Property="profesor => profesor.Direccion" />
+    <PropertyColumn Property="profesor => profesor.Religion" Title="Religión" />
+    <PropertyColumn Property="profesor => profesor.Telefono" Title="Teléfono" />
+    <PropertyColumn Property="profesor => profesor.Email" Title="Correo electrónico" />
+    <PropertyColumn Property="profesor => profesor.Direccion" Title="Dirección" />
     <PropertyColumn Property="profesor => profesor.Observaciones" />
 
-    <TemplateColumn Context="profesor">
+    <TemplateColumn Title="Acciones" Context="profesor">
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: yellow; color: black"
-            href="@($"profesors/edit?id={profesor.Id}")">Edit</a>
+            href="@($"profesores/edit?id={profesor.Id}")">Editar</a>
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: green; color: black"
-            href="@($"profesors/details?id={profesor.Id}")">Details</a>
+            href="@($"profesores/details?id={profesor.Id}")">Ver detalles</a>
         <a class="btn btn-sm btn-outline-primary rounded-pill" style="background-color: red; color: black"
-            href="@($"profesors/delete?id={profesor.Id}")">Delete</a>
+            href="@($"profesores/delete?id={profesor.Id}")">Desactivar</a>
     </TemplateColumn>
 </QuickGrid>
+<Paginator State="paginacion">
+    <SummaryTemplate>@paginacion.TotalItemCount registros</SummaryTemplate>
+</Paginator>
 
 @code {
+    private readonly PaginationState paginacion = new() { ItemsPerPage = 10 };
+    private IQueryable<Profesor> registrosActivos = default!;
     private AppDBContext context = default!;
 
     protected override void OnInitialized()
     {
         context = DbFactory.CreateDbContext();
+        registrosActivos = context.Profesor.AsNoTracking().Where(registro => !registro.Inactivo);
     }
 
     public async ValueTask DisposeAsync() => await context.DisposeAsync();
